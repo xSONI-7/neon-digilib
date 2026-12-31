@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon DigiLib — Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR (no location teller) -->
+<nav class="navbar navbar-expand-lg neon-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-book-half"></i> NEON DIGILIB</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <button class="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+                    <i class="bi bi-cart3"></i> Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="neon-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge-neon mb-3 d-inline-block"><i class="bi bi-lightning-charge"></i> Next-gen digital library</span>
+                <h1>Read the future.<br><span>Neon DigiLib</span></h1>
+                <p class="mt-3">Thousands of books, instant purchases and a smart cart — all in one glowing platform.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="catalog.html" class="btn btn-neon btn-lg"><i class="bi bi-collection"></i> Browse Catalog</a>
+                    <a href="membership.html" class="btn btn-neon-outline btn-lg">Join Free</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="neon-card p-4 text-center">
+                    <div id="welcomeMessage" class="fw-bold fs-5 mb-3 text-neon-cyan">Welcome to Neon DigiLib!</div>
+                    <div class="row g-3">
+                        <div class="col-6"><div class="neon-stat"><h3>12k+</h3><small class="text-neon-muted">Ebooks</small></div></div>
+                        <div class="col-6"><div class="neon-stat"><h3>3.4k</h3><small class="text-neon-muted">Members</small></div></div>
+                        <div class="col-6"><div class="neon-stat"><h3>180+</h3><small class="text-neon-muted">Magazines</small></div></div>
+                        <div class="col-6"><div class="neon-stat"><h3>8k+</h3><small class="text-neon-muted">Readers</small></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container my-5">
+
+    <!-- FEATURES -->
+    <section class="my-5">
+        <h2 class="section-title text-center mb-5">Why Neon DigiLib?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="neon-card p-4 text-center">
+                    <div class="neon-icon"><i class="bi bi-lightning-charge"></i></div>
+                    <h5 class="fw-bold">Instant Access</h5>
+                    <p class="text-neon-muted mb-0">Borrow or buy and start reading in seconds — on any device, 24/7.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="neon-card p-4 text-center">
+                    <div class="neon-icon"><i class="bi bi-book"></i></div>
+                    <h5 class="fw-bold">Open & Read</h5>
+                    <p class="text-neon-muted mb-0">Open any book and read it chapter by chapter directly on the site.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="neon-card p-4 text-center">
+                    <div class="neon-icon"><i class="bi bi-cart-check"></i></div>
+                    <h5 class="fw-bold">Buy & Cart</h5>
+                    <p class="text-neon-muted mb-0">Want to own a book? Add to cart and pay securely with multiple options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15 BOOKS -->
+    <section class="my-5">
+        <h2 class="section-title text-center mb-5">Explore Our Collection</h2>
+        <div class="row g-4">
+
+            <!-- 1 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg" alt="The Silent Patient">
+                        <span class="price-tag">350 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Silent Patient</h6>
+                        <p class="text-neon-muted small mb-2">Alex Michaelides</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Silent Patient', 350)">Buy</button>
+                        <a href="catalog.html?book=The%20Silent%20Patient" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9781984801258-L.jpg" alt="Brief Answers">
+                        <span class="price-tag">420 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Brief Answers to the Big Questions</h6>
+                        <p class="text-neon-muted small mb-2">Stephen Hawking</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Brief Answers to the Big Questions', 420)">Buy</button>
+                        <a href="catalog.html?book=Brief%20Answers%20to%20the%20Big%20Questions" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg" alt="The Name of the Wind">
+                        <span class="price-tag">380 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Name of the Wind</h6>
+                        <p class="text-neon-muted small mb-2">Patrick Rothfuss</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Name of the Wind', 380)">Buy</button>
+                        <a href="catalog.html?book=The%20Name%20of%20the%20Wind" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg" alt="Zero to One">
+                        <span class="price-tag">290 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Zero to One</h6>
+                        <p class="text-neon-muted small mb-2">Peter Thiel</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Zero to One', 290)">Buy</button>
+                        <a href="catalog.html?book=Zero%20to%20One" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="Life 3.0">
+                        <span class="price-tag">390 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Life 3.0</h6>
+                        <p class="text-neon-muted small mb-2">Max Tegmark</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Life 3.0', 390)">Buy</button>
+                        <a href="catalog.html?book=Life%203.0" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg" alt="Sapiens">
+                        <span class="price-tag">450 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Sapiens: A Brief History</h6>
+                        <p class="text-neon-muted small mb-2">Yuval Noah Harari</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Sapiens: A Brief History', 450)">Buy</button>
+                        <a href="catalog.html?book=Sapiens%3A%20A%20Brief%20History" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="The Alchemist">
+                        <span class="price-tag">310 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Alchemist</h6>
+                        <p class="text-neon-muted small mb-2">Paulo Coelho</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Alchemist', 310)">Buy</button>
+                        <a href="catalog.html?book=The%20Alchemist" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Atomic Habits">
+                        <span class="price-tag">360 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Atomic Habits</h6>
+                        <p class="text-neon-muted small mb-2">James Clear</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Atomic Habits', 360)">Buy</button>
+                        <a href="catalog.html?book=Atomic%20Habits" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" alt="Rich Dad Poor Dad">
+                        <span class="price-tag">330 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Rich Dad Poor Dad</h6>
+                        <p class="text-neon-muted small mb-2">Robert Kiyosaki</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Rich Dad Poor Dad', 330)">Buy</button>
+                        <a href="catalog.html?book=Rich%20Dad%20Poor%20Dad" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" alt="Think and Grow Rich">
+                        <span class="price-tag">300 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Think and Grow Rich</h6>
+                        <p class="text-neon-muted small mb-2">Napoleon Hill</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Think and Grow Rich', 300)">Buy</button>
+                        <a href="catalog.html?book=Think%20and%20Grow%20Rich" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780140280197-L.jpg" alt="The 48 Laws of Power">
+                        <span class="price-tag">370 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The 48 Laws of Power</h6>
+                        <p class="text-neon-muted small mb-2">Robert Greene</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The 48 Laws of Power', 370)">Buy</button>
+                        <a href="catalog.html?book=The%2048%20Laws%20of%20Power" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9781577314806-L.jpg" alt="The Power of Now">
+                        <span class="price-tag">340 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Power of Now</h6>
+                        <p class="text-neon-muted small mb-2">Eckhart Tolle</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Power of Now', 340)">Buy</button>
+                        <a href="catalog.html?book=The%20Power%20of%20Now" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg" alt="Educated">
+                        <span class="price-tag">410 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">Educated</h6>
+                        <p class="text-neon-muted small mb-2">Tara Westover</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('Educated', 410)">Buy</button>
+                        <a href="catalog.html?book=Educated" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" alt="The Psychology of Money">
+                        <span class="price-tag">400 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Psychology of Money</h6>
+                        <p class="text-neon-muted small mb-2">Morgan Housel</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Psychology of Money', 400)">Buy</button>
+                        <a href="catalog.html?book=The%20Psychology%20of%20Money" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="neon-card">
+                    <div class="book-cover-wrap">
+                        <img src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg" alt="The Hobbit">
+                        <span class="price-tag">320 ETB</span>
+                    </div>
+                    <div class="p-3">
+                        <h6 class="fw-bold mb-1">The Hobbit</h6>
+                        <p class="text-neon-muted small mb-2">J.R.R. Tolkien</p>
+                        <button class="btn btn-neon btn-sm w-100" onclick="addToCart('The Hobbit', 320)">Buy</button>
+                        <a href="catalog.html?book=The%20Hobbit" class="btn btn-neon-outline btn-sm w-100 mt-2"><i class="bi bi-book"></i> Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center mt-4">
+            <a href="catalog.html" class="btn btn-neon-purple">Go to Full Catalog <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+</main>
+
+<!-- CART DRAWER (account + history + clear) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+    <div class="offcanvas-header">
+        <h5 class="fw-bold"><i class="bi bi-cart3 text-neon-cyan"></i> Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <div id="cartList" class="flex-grow-1" style="max-height:220px; overflow-y:auto;"></div>
+        <hr class="border-neon">
+        <div class="d-flex justify-content-between align-items-center fw-bold fs-5 mb-3">
+            <span>Total</span>
+            <span class="text-neon-gold" id="cartTotal">0.00 ETB</span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Payment Method</label>
+            <div class="form-check"><input class="form-check-input" type="radio" name="payMethod" value="Telebirr" id="pay1" checked><label class="form-check-label" for="pay1">Telebirr</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="payMethod" value="CBE Birr" id="pay2"><label class="form-check-label" for="pay2">CBE Birr</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="payMethod" value="Credit / Debit Card" id="pay3"><label class="form-check-label" for="pay3">Credit / Debit Card</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="payMethod" value="Cash on Delivery" id="pay4"><label class="form-check-label" for="pay4">Cash on Delivery</label></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Account Number</label>
+            <input type="text" id="accountNumber" class="form-control" placeholder="Enter your account number">
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-neon flex-grow-1" onclick="checkout()"><i class="bi bi-credit-card"></i> Pay Now</button>
+            <button class="btn btn-outline-danger" onclick="clearCart()" title="Clear cart"><i class="bi bi-trash"></i></button>
+        </div>
+
+        <hr class="border-neon mt-3">
+        <h6 class="fw-bold text-white"><i class="bi bi-clock-history text-neon-cyan"></i> Transaction History</h6>
+        <div id="historyList" style="max-height:170px; overflow-y:auto;"></div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="neon-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold"><i class="bi bi-book-half text-neon-cyan"></i> NEON DIGILIB</h5>
+                <p class="small mt-2">Your modern digital library — read, listen, buy. Always open.</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">Contact</h6>
+                <p class="small mb-1"><i class="bi bi-geo-alt text-neon-cyan"></i> Addis Ababa, Ethiopia</p>
+                <p class="small mb-1"><i class="bi bi-envelope text-neon-cyan"></i> info@neondigilib.et</p>
+                <p class="small"><i class="bi bi-telephone text-neon-cyan"></i> +251 911 000 000</p>
+            </div>
+        </div>
+        <hr class="border-neon">
+        <p class="text-center small mb-0">&copy; 2027 Neon DigiLib. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

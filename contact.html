@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon DigiLib — Contact</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .neon-hero h1, .neon-hero p, .neon-hero .badge-neon { color: #ffffff !important; }
+        #subject.form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%2300e5ff' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            background-size: 14px 14px;
+            padding-right: 2.4rem;
+            appearance: none;
+            -webkit-appearance: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.18);
+        }
+        #subject option { background: #0e1018; color: #e8edf7; }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        #successModal .modal-content {
+            animation: popIn 0.25s ease-out;
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.35);
+        }
+        #successModal .success-icon {
+            font-size: 4rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg neon-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-book-half"></i> NEON DIGILIB</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                <button class="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+                    <i class="bi bi-cart3"></i> Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTACT HERO WITH MAP (TOP) -->
+<header class="neon-hero py-4">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <span class="badge-neon mb-2 d-inline-block"><i class="bi bi-geo-alt"></i> Visit us</span>
+                <h1 class="display-5 fw-bold">Let's <span style="background: linear-gradient(90deg,#00e5ff,#b026ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">connect</span>.</h1>
+                <p class="mb-0">Find us on the map or send a message — we usually reply within 24 hours.</p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="badge-neon"><i class="bi bi-geo-alt"></i> Addis Ababa</span>
+                    <span class="badge-neon"><i class="bi bi-clock"></i> Mon–Fri 8:00–18:00</span>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="rounded-4 overflow-hidden" style="border:1px solid var(--neon-border); box-shadow:0 0 30px rgba(0,229,255,0.25);">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252229.19943442086!2d38.67091454609375!3d8.994439999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b85cef5ab402d%3A0x8467b6b8b3b7b6b7!2sAddis%20Ababa%2C%20Ethiopia!5e0!3m2!1sen!2sus!4v1700000000000"
+                        width="100%" height="320" style="border:0; display:block;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container my-5">
+    <!-- FORM LEFT, DETAILS RIGHT -->
+    <div class="row g-4 align-items-stretch">
+        <div class="col-md-7">
+            <div class="neon-card p-4 h-100">
+                <h3 class="fw-bold mb-3 text-white"><i class="bi bi-envelope text-neon-cyan"></i> Send a Message</h3>
+                <div id="formAlert" class="alert d-none" role="alert">
+                    <span id="formMessage"></span>
+                </div>
+                <form id="contactForm" novalidate>
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select class="form-select" id="subject">
+                            <option>General Inquiry</option>
+                            <option>Membership Support</option>
+                            <option>Book Request</option>
+                            <option>Technical Issue</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="4" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-neon w-100">
+                        <i class="bi bi-send"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="neon-card p-4 h-100">
+                <h3 class="fw-bold mb-3 text-white"><i class="bi bi-info-circle text-neon-cyan"></i> Contact Info</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item bg-transparent text-white border-neon"><i class="bi bi-geo-alt text-neon-cyan"></i> Addis Ababa, Ethiopia</li>
+                    <li class="list-group-item bg-transparent text-white border-neon"><i class="bi bi-envelope text-neon-cyan"></i> info@neondigilib.et</li>
+                    <li class="list-group-item bg-transparent text-white border-neon"><i class="bi bi-telephone text-neon-cyan"></i> +251 911 000 000</li>
+                    <li class="list-group-item bg-transparent text-white border-neon"><i class="bi bi-clock text-neon-cyan"></i> Mon–Fri: 8:00–18:00</li>
+                    <li class="list-group-item bg-transparent text-white border-neon"><i class="bi bi-chat-dots text-neon-cyan"></i> 24/7 online support</li>
+                </ul>
+                <div class="neon-alert mt-3 p-3">
+                    <i class="bi bi-lightning-charge"></i> We usually respond within 24 hours on business days.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- HAPPY SUCCESS POPUP -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background:#0e1018; border-radius:1rem;">
+            <div class="modal-body text-center p-5">
+                <div class="success-icon mb-3"><i class="bi bi-check-circle-fill"></i></div>
+                <h3 class="fw-bold text-white mb-2">Thank you! 🎉</h3>
+                <p class="text-white mb-1" id="successName">Your message has been sent successfully.</p>
+                <p class="text-neon-muted small mb-4" id="successSubject">Subject: General Inquiry</p>
+                <button type="button" class="btn btn-neon px-4" data-bs-dismiss="modal">
+                    <i class="bi bi-emoji-smile"></i> Great!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+    <div class="offcanvas-header">
+        <h5 class="fw-bold"><i class="bi bi-cart3 text-neon-cyan"></i> Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <div id="cartList" class="flex-grow-1"></div>
+        <hr class="border-neon">
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+            <span>Total</span>
+            <span class="text-neon-gold" id="cartTotal">0.00 ETB</span>
+        </div>
+        <button class="btn btn-neon w-100" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="neon-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold"><i class="bi bi-book-half text-neon-cyan"></i> NEON DIGILIB</h5>
+                <p class="small mt-2">Your modern digital library — read, listen, buy. Always open.</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">Contact</h6>
+                <p class="small mb-1"><i class="bi bi-geo-alt text-neon-cyan"></i> Addis Ababa, Ethiopia</p>
+                <p class="small mb-1"><i class="bi bi-envelope text-neon-cyan"></i> info@neondigilib.et</p>
+                <p class="small"><i class="bi bi-telephone text-neon-cyan"></i> +251 911 000 000</p>
+            </div>
+        </div>
+        <hr class="border-neon">
+        <p class="text-center small mb-0">&copy; 2027 Neon DigiLib. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
