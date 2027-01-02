@@ -180,7 +180,7 @@ function validateContactForm(event) {
         return false;
     }
     if (message.value.trim().length < 10) {
-        showFormMessage('Message must be at least 10 characters.', 'danger');
+        showFormMessage('Message must be at least 5 characters.', 'danger');
         return false;
     }
 
