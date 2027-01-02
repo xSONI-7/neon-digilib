@@ -179,8 +179,8 @@ function validateContactForm(event) {
         showFormMessage('Please enter a valid email address.', 'danger');
         return false;
     }
-    if (message.value.trim().length < 5) {
-        showFormMessage('Message must be at least 5 characters.', 'danger');
+    if (message.value.trim().length < 3) {
+        showFormMessage('Message must be at least 3 characters.', 'danger');
         return false;
     }
 
